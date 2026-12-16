@@ -7,7 +7,7 @@ const whys: { icon: IconName; title: string; body: string }[] = [
   { icon: 'bolt', title: 'Fiber, built for speed', body: 'Up to 2.5 Gig, with upload as fast as download. Real fiber, not cable or wireless.' },
   { icon: 'tag', title: 'Prices that don’t jump', body: 'No first-year promo tricks and no surprise hikes. The price you sign up at is the price you pay.' },
   { icon: 'shield', title: 'No deposits', body: 'No credit checks to get connected. Just pick a plan and we’ll get you online.' },
-  { icon: 'pin', title: 'Locally owned', body: 'Local technicians who live here, and real people on support, not bots or a national call center.' },
+  { icon: 'pin', title: 'Locally owned', body: 'Local technicians, and real people on support, not bots.' },
   { icon: 'heart', title: 'Community first', body: 'A $20 plan for income-qualified homes, and $10 off for our Hometown Heroes.' },
 ];
 
@@ -15,7 +15,7 @@ const strip = [
   ['Up to 2.5 Gig', 'Symmetrical fiber'],
   ['$0', 'Deposits or credit checks'],
   ['Locked', 'No promo-price jumps'],
-  ['Franklin', 'Based, built and supported'],
+  ['Local', 'Owned and operated'],
 ];
 
 const areas = [
@@ -45,7 +45,7 @@ export default function Home() {
           <div>
             <div className="eyebrow">Locally owned · Franklin, PA</div>
             <h1 className="hero__title">
-              Local fiber internet for <span className="grad">Franklin.</span>
+              Local fiber internet, starting in <span className="grad">Franklin.</span>
             </h1>
             <p className="lede">
               Velora is building a fiber network to bring fast, reliable and affordable internet to the people and
@@ -145,7 +145,7 @@ export default function Home() {
           <div className="heroes__badge"><Icon name="star" size={30} /></div>
           <div>
             <div className="eyebrow">Hometown Heroes discount</div>
-            <h2>$10 off for the people who look out for Franklin.</h2>
+            <h2>$10 off for the people who look out for us.</h2>
             <p>
               For police, firefighters (including volunteers), EMS and healthcare workers. One per household.
             </p>

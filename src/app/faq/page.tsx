@@ -6,7 +6,7 @@ import { site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'FAQ',
-  description: 'Answers about Velora fiber internet in Franklin, PA: availability, pricing, speeds, data caps, IPv6 and more.',
+  description: 'Answers about Velora fiber internet: availability, pricing, speeds, data caps, IPv6 and more.',
 };
 
 const faqs: { q: string; a: React.ReactNode }[] = [

@@ -6,15 +6,15 @@ import { site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Call or email Velora Telecommunications in Franklin, PA.',
+  description: 'Call or email Velora Telecommunications.',
 };
 
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact" title={<>Talk to a <span className="grad">neighbor.</span></>}>
+      <PageHero eyebrow="Contact" title={<>Talk to a <span className="grad">real person.</span></>}>
         Questions about plans, your building, your business, or when fiber reaches your street? Reach out. You’ll hear
-        back from our team in Franklin.
+        back from our local team.
       </PageHero>
 
       <section className="wrap section section--flush">

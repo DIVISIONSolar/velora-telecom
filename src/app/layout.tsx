@@ -7,11 +7,11 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Velora Telecommunications · Local fiber internet for Franklin, PA',
+    default: 'Velora Telecommunications · Local fiber internet, starting in Franklin, PA',
     template: '%s · Velora Telecommunications',
   },
   description:
-    'Locally owned fiber internet for Franklin and Venango County. Up to 2.5 Gig symmetrical, unlimited data, price lock, no deposits, and local technicians.',
+    'Locally owned fiber internet, starting in Franklin, PA. Up to 2.5 Gig symmetrical, unlimited data, price lock, no deposits, and local technicians.',
   openGraph: {
     siteName: site.name,
     type: 'website',
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="footer__brand">
               <img src="/velora-logo.png" alt="Velora Telecom" className="footer__logo" />
               <p>
-                Locally owned fiber internet for Franklin, Pennsylvania and the people and businesses of Venango County.
+                Locally owned fiber internet for the people and businesses of Venango County, starting in Franklin, Pennsylvania.
               </p>
             </div>
             {footerCols.map((c) => (

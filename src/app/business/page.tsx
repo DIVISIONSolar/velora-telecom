@@ -9,7 +9,7 @@ import { businessPlans, site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Business internet',
-  description: 'Symmetrical business fiber in Franklin, PA from $80/month, with a static IP on every plan, IP blocks, SLA options and dedicated internet.',
+  description: 'Symmetrical business fiber from $80/month, starting in Franklin, PA, with a static IP on every plan, IP blocks, SLA options and dedicated internet.',
 };
 
 const extras: { icon: IconName; title: string; body: string }[] = [
@@ -23,7 +23,7 @@ export default function Business() {
   return (
     <>
       <PrelaunchNotice />
-      <PageHero eyebrow="Business internet" title={<>Fiber that keeps <span className="grad">Franklin working.</span></>}>
+      <PageHero eyebrow="Business internet" title={<>Fiber that keeps <span className="grad">business moving.</span></>}>
         Symmetrical fiber for local businesses. Every business plan includes 1 static IP, with dedicated internet,
         IP blocks and SLA options when you need more.
       </PageHero>

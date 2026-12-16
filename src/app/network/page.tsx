@@ -45,7 +45,7 @@ export default function Network() {
     <>
       <PageHero eyebrow="Our network" title={<>Built to stay <span className="grad">online.</span></>}>
         Fiber is only as good as the network behind it. Here’s what every Velora customer gets, and what we’re
-        building in to keep Franklin connected.
+        building in to keep you connected.
       </PageHero>
 
       <section className="wrap section section--flush">

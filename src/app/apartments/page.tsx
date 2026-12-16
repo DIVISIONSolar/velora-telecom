@@ -7,7 +7,7 @@ import { site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Apartments & property owners',
-  description: 'Bulk fiber for every unit at no build cost to the property owner. Velora brings fiber to apartment communities in Franklin, PA.',
+  description: 'Bulk fiber for every unit at no build cost to the property owner. Velora brings fiber to apartment communities, starting in Franklin, PA.',
 };
 
 const points: { icon: IconName; title: string; body: string }[] = [
@@ -51,7 +51,7 @@ export default function Apartments() {
             <h2>From first call to first connection.</h2>
             <p className="muted">
               Apartment communities are first in line for the Velora network. If you own or manage a property in
-              Franklin, now is the time to talk.
+              our build area, now is the time to talk.
             </p>
             <div className="actions">
               <Link href="/contact" className="btn btn--primary">Talk to us about your property</Link>

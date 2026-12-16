@@ -6,7 +6,7 @@ import { site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Reserve your spot',
-  description: 'Reserve your spot for Velora fiber in Franklin, PA. Free, no commitment. The more sign-ups in your area, the sooner we build there.',
+  description: 'Reserve your spot for Velora fiber. Free, no commitment. The more sign-ups in your area, the sooner we build there.',
 };
 
 const steps = [

@@ -84,7 +84,7 @@ export default function PlansPage() {
         <div className="note">
           <div>
             <strong>Questions about which plan fits?</strong>
-            <p className="muted">Call or email us. You’ll talk to a real person right here in Franklin.</p>
+            <p className="muted">Call or email us. You’ll talk to a real person on our local team.</p>
           </div>
           <div className="actions">
             <a href={site.phoneHref} className="btn btn--ghost"><Icon name="phone" size={16} /> {site.phone}</a>
