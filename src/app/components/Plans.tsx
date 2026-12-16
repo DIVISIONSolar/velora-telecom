@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icon from './Icon';
 import { plans as homePlans, planIncludes, Plan } from '../lib/site';
+import { upi } from '../lib/labels';
 
 export default function Plans({
   plans = homePlans,
@@ -54,6 +55,13 @@ export default function Plans({
             >
               {p.custom ? 'Get a quote' : 'Reserve this plan'}
             </Link>
+            {p.labelId ? (
+              <Link href={`/broadband-labels#${upi(p.labelId)}`} className="plan__facts">
+                Broadband Facts
+              </Link>
+            ) : (
+              <span className="plan__facts plan__facts--none">Quoted per business</span>
+            )}
           </article>
         ))}
       </div>

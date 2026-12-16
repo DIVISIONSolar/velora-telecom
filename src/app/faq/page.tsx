@@ -31,6 +31,10 @@ const faqs: { q: string; a: React.ReactNode }[] = [
     a: 'Your upload speed is the same as your download speed. A 1 Gig plan is 1 Gig down and 1 Gig up. That matters for video calls, working from home, cloud backups, gaming and posting videos.',
   },
   {
+    q: 'Is there a contract or installation fee?',
+    a: <>No. Home plans are month-to-month with no contract, no early termination fee, no installation fee and no deposit. The fiber terminal is included at no monthly charge. Every plan’s costs are listed on its <Link href="/broadband-labels">Broadband Facts label</Link>.</>,
+  },
+  {
     q: 'Are there data caps?',
     a: 'No. Every plan has unlimited data, with no caps and no overage fees.',
   },
@@ -44,11 +48,11 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'Who qualifies for the $20 Essentials plan?',
-    a: <>The Essentials plan is for income-qualified households. Get in touch at <a href={site.phoneHref}>{site.phone}</a> and we’ll walk you through it.</>,
+    a: <>Households that participate in a qualifying program, such as SNAP, Medicaid, SSI, WIC, federal housing assistance, or free or reduced-price school lunch. Proof of eligibility is required and is re-verified each year. See <Link href="/discounts">Discounts</Link>.</>,
   },
   {
     q: 'What is the Hometown Heroes discount?',
-    a: <>$10 off per month for police, firefighters (including volunteers), EMS and healthcare workers. It’s one per household, verified with a work ID, badge or pay stub, and can’t be combined with the Essentials plan. See the <Link href="/terms#heroes">discount rules</Link>.</>,
+    a: <>$10 off per month for police, firefighters (including volunteers), EMS and healthcare workers. It’s one per household, verified with a work ID, badge or pay stub, and can’t be combined with the Essentials plan. See <Link href="/discounts">Discounts</Link>.</>,
   },
   {
     q: 'Will I get a public IPv4 address?',

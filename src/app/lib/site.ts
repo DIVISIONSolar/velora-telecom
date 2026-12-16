@@ -19,11 +19,13 @@ export type Plan = {
   tag?: string;
   extra?: string;
   custom?: boolean;
+  labelId?: string;
 };
 
 export const plans: Plan[] = [
   {
     name: 'Essentials',
+    labelId: 'RES100',
     speed: '100',
     unit: 'Mbps',
     mbps: 100,
@@ -32,7 +34,8 @@ export const plans: Plan[] = [
     note: 'Streaming, school and video calls for smaller households.',
   },
   {
-    name: 'Standard',
+    name: 'Fiber 300',
+    labelId: 'RES300',
     speed: '300',
     unit: 'Mbps',
     mbps: 300,
@@ -40,7 +43,8 @@ export const plans: Plan[] = [
     note: 'Plenty for a busy home with several people online.',
   },
   {
-    name: 'Gig',
+    name: 'Fiber 1 Gig',
+    labelId: 'RES1G',
     speed: '1',
     unit: 'Gig',
     mbps: 1000,
@@ -50,7 +54,8 @@ export const plans: Plan[] = [
     note: 'Working from home, gaming and 4K on every screen.',
   },
   {
-    name: 'Ultra',
+    name: 'Fiber 2.5 Gig',
+    labelId: 'RES2500',
     speed: '2.5',
     unit: 'Gig',
     mbps: 2500,
@@ -63,6 +68,7 @@ export const plans: Plan[] = [
 export const businessPlans: Plan[] = [
   {
     name: 'Business 500',
+    labelId: 'BUS500',
     speed: '500',
     unit: 'Mbps',
     mbps: 500,
@@ -71,7 +77,8 @@ export const businessPlans: Plan[] = [
     note: 'Offices, shops and restaurants with card readers, cameras and guest WiFi.',
   },
   {
-    name: 'Business Gig',
+    name: 'Business 1 Gig',
+    labelId: 'BUS1G',
     speed: '1',
     unit: 'Gig',
     mbps: 1000,
@@ -82,7 +89,8 @@ export const businessPlans: Plan[] = [
     note: 'Busy teams, cloud apps, VoIP phones and video calls all day.',
   },
   {
-    name: 'Business 2.5',
+    name: 'Business 2.5 Gig',
+    labelId: 'BUS2500',
     speed: '2.5',
     unit: 'Gig',
     mbps: 2500,

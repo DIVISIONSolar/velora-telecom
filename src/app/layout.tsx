@@ -43,10 +43,18 @@ const footerCols = [
       ['/about', 'About Velora'],
       ['/faq', 'FAQ'],
       ['/contact', 'Contact'],
-      ['/terms', 'Service terms'],
       ['/reserve', 'Reserve your spot'],
     ],
   },
+];
+
+const legal = [
+  ['/broadband-labels', 'Broadband Facts'],
+  ['/network-management', 'Network Management'],
+  ['/discounts', 'Discounts'],
+  ['/support', 'Support'],
+  ['/privacy', 'Privacy'],
+  ['/terms', 'Terms'],
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -88,7 +96,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <div className="wrap footer__legal">
             <span>© {new Date().getFullYear()} Velora Telecommunications LLC</span>
-            <span>Made in Franklin, PA</span>
+            <nav className="footer__legalnav" aria-label="Legal and disclosures">
+              {legal.map(([href, label]) => (
+                <Link key={href} href={href}>{label}</Link>
+              ))}
+            </nav>
           </div>
         </footer>
       </body>

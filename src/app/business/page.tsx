@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
+import PrelaunchNotice from '../components/PrelaunchNotice';
 import Plans from '../components/Plans';
 import Icon, { IconName } from '../components/Icon';
 import CtaBand from '../components/CtaBand';
@@ -21,6 +22,7 @@ const extras: { icon: IconName; title: string; body: string }[] = [
 export default function Business() {
   return (
     <>
+      <PrelaunchNotice />
       <PageHero eyebrow="Business internet" title={<>Fiber that keeps <span className="grad">Franklin working.</span></>}>
         Symmetrical fiber for local businesses. Every business plan includes 1 static IP, with dedicated internet,
         IP blocks and SLA options when you need more.

@@ -65,7 +65,7 @@ export default function Home() {
           <div className="speedcard" aria-label="Velora 1 Gig plan, 50 dollars a month">
             <div className="speedcard__top">
               <span className="pill pill--solid">Coming soon</span>
-              <span className="speedcard__plan">Velora Gig</span>
+              <span className="speedcard__plan">Fiber 1 Gig</span>
             </div>
             <div className="speedcard__dials">
               <div>

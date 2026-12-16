@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
+import PrelaunchNotice from '../components/PrelaunchNotice';
 import Plans from '../components/Plans';
 import Included from '../components/Included';
 import Icon from '../components/Icon';
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function PlansPage() {
   return (
     <>
+      <PrelaunchNotice />
       <PageHero eyebrow="Home internet · Coming soon" title={<>Fiber plans with <span className="grad">honest prices.</span></>}>
         All plans are fiber and symmetrical, with the same speed up and down. Unlimited data, no deposits, and no
         promo-price hikes.
@@ -60,8 +62,9 @@ export default function PlansPage() {
             <div className="eyebrow">Essentials · $20/month</div>
             <h3>Affordable internet for every household.</h3>
             <p>
-              Our 100 Mbps Essentials plan is for income-qualified households, because a good connection matters
-              for school, work and staying in touch. Reach out and we’ll walk you through whether you qualify.
+              Our 100 Mbps Essentials plan is for households in a qualifying program such as SNAP, Medicaid, SSI,
+              WIC, federal housing assistance, or free or reduced-price school lunch.{' '}
+              <Link href="/discounts#essentials">Eligibility details</Link>
             </p>
           </div>
           <div className="tile tile--static">
@@ -71,7 +74,7 @@ export default function PlansPage() {
             <p>
               Police, firefighters (including volunteers), EMS and healthcare workers get $10 off every month.
               One per household, verified with a work ID, badge or pay stub.{' '}
-              <Link href="/terms#heroes">Discount rules</Link>
+              <Link href="/discounts">Discount rules</Link>
             </p>
           </div>
         </div>
