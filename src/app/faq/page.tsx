@@ -1,74 +1,92 @@
-const faqs = [
-{
-q: 'Is service available right now?',
-a: 'No. Velora Telecom is currently in the research and community interest phase. We are evaluating demand, infrastructure requirements, and deployment feasibility before moving forward with engineering studies and investment discussions. No service contracts are being offered at this time.',
-},
-{
-q: 'What does joining the waitlist do?',
-a: 'The waitlist helps demonstrate community demand and provides valuable information for future planning efforts. Interest from households and businesses helps guide engineering studies, infrastructure planning, coverage priorities, and future investment discussions. There is no commitment, contract, or payment required.',
-},
-{
-q: 'Why fixed wireless instead of fiber right away?',
-a: 'Modern fixed wireless infrastructure can be deployed significantly faster and at a lower cost than traditional fiber construction. This allows service to reach communities sooner while long-term fiber expansion opportunities are evaluated and planned.',
-},
-{
-q: 'Will fiber service be offered in the future?',
-a: 'Fiber expansion is part of Velora’s long-term vision. As the network grows, opportunities for fiber deployment will be evaluated wherever technically and economically feasible.',
-},
-{
-q: 'What areas are being considered?',
-a: 'Current planning efforts are focused on Franklin, Rocky Grove, the Heights, and surrounding communities throughout Venango County. Final coverage areas will depend on engineering studies, infrastructure availability, and community demand.',
-},
-{
-q: 'What speeds are you planning to offer?',
-a: 'Current planning includes symmetrical service tiers ranging from 100 Mbps to 2.5 Gbps. Final offerings will depend on the results of engineering and feasibility studies.',
-},
-{
-q: 'Will there be data caps?',
-a: 'No. Velora plans to offer unlimited data across all service tiers. To ensure a consistent experience for all customers, service may be subject to a reasonable fair use policy designed to prevent network abuse, unlawful activity, or usage patterns that negatively impact other subscribers.',
-},
-{
-q: 'What will pricing look like?',
-a: 'Pricing has not yet been finalized. Our goal is straightforward monthly pricing with clear communication, no confusing promotional rates, and no unexpected surprises on your bill.',
-},
-{
-q: 'Will Velora respect customer privacy?',
-a: 'Yes. Privacy and transparency are important principles for Velora. As planning progresses, we intend to provide clear information about how customer data is handled and what privacy-focused options may be available.',
-},
-{
-q: 'How can I stay updated?',
-a: 'Joining the waitlist is the best way to stay informed. We plan to provide updates as major milestones are reached, including engineering studies, infrastructure planning, funding progress, and future launch announcements. Please do check your spam folder just in case, and feel free to reach out with any questions or feedback.',
-},
-{
-q: 'Will I receive a public IPv4 address?',
-a: 'To help conserve limited IPv4 address space and keep costs lower, residential services may utilize Carrier-Grade NAT (CGNAT) by default. Most customers will not notice any difference in everyday activities such as streaming, browsing, gaming, video conferencing, and remote work. Customers who require a dedicated public IPv4 address for self-hosting, inbound connections, VPNs, or advanced networking may be able to purchase one as an optional add-on, subject to availability.',
-},
-{
-q: 'Will IPv6 be supported?',
-a: 'Yes. Velora intends to support IPv6 throughout the network. IPv6 provides a modern foundation for internet connectivity and helps reduce dependence on limited IPv4 address space.',
-},
-];
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import PageHero from '../components/PageHero';
+import CtaBand from '../components/CtaBand';
+import { site } from '../lib/site';
 
+export const metadata: Metadata = {
+  title: 'FAQ',
+  description: 'Answers about Velora fiber internet in Franklin, PA: availability, pricing, speeds, data caps, IPv6 and more.',
+};
+
+const faqs: { q: string; a: React.ReactNode }[] = [
+  {
+    q: 'Is Velora available at my address yet?',
+    a: 'Not yet. We’re building our fiber network now, starting with Franklin’s apartments, downtown and the Heights. Reserve your spot and we’ll let you know as soon as service reaches you.',
+  },
+  {
+    q: 'What does reserving a spot do?',
+    a: 'It tells us where people want Velora. It’s free and there’s no commitment. The more sign-ups in your area, the sooner we build there.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'Home plans are $20/month for 100 Mbps (income-qualified households), $35 for 300 Mbps, $50 for 1 Gig and $70 for 2.5 Gig.',
+  },
+  {
+    q: 'Will my price go up after the first year?',
+    a: 'No. We don’t do first-year promo pricing that jumps later, and we don’t do surprise hikes.',
+  },
+  {
+    q: 'What does “symmetrical” mean?',
+    a: 'Your upload speed is the same as your download speed. A 1 Gig plan is 1 Gig down and 1 Gig up. That matters for video calls, working from home, cloud backups, gaming and posting videos.',
+  },
+  {
+    q: 'Do I need a deposit or a credit check?',
+    a: 'No. There are no deposits and no credit checks to get connected.',
+  },
+  {
+    q: 'Who qualifies for the $20 Essential plan?',
+    a: <>The Essential plan is for income-qualified households. Get in touch at <a href={site.phoneHref}>{site.phone}</a> and we’ll walk you through it.</>,
+  },
+  {
+    q: 'What is the Hometown Heroes discount?',
+    a: 'Special pricing for police, firefighters (including volunteers), EMS, and hospital and healthcare workers. Let us know when you reserve your spot.',
+  },
+  {
+    q: 'Are there data caps?',
+    a: 'No. Every plan comes with unlimited data. Like any provider, we have a fair-use policy to prevent abuse or illegal activity that would hurt other customers.',
+  },
+  {
+    q: 'I own or manage an apartment building. How does that work?',
+    a: <>We bring fiber to apartment communities at no cost to the property owner, with bulk internet and resident plans. See <Link href="/apartments">Apartments &amp; property owners</Link> or give us a call.</>,
+  },
+  {
+    q: 'Do you offer business internet?',
+    a: <>Yes. Fast, reliable fiber for local businesses, with options for static IPs and dedicated service. See <Link href="/business">Business internet</Link>.</>,
+  },
+  {
+    q: 'Will IPv6 be supported?',
+    a: 'Yes. Velora supports IPv6 across the network.',
+  },
+  {
+    q: 'Will I get a public IPv4 address?',
+    a: 'Home service may use Carrier-Grade NAT (CGNAT) to conserve IPv4 addresses. Most people never notice it when streaming, gaming, browsing or on video calls. If you self-host, run a VPN or need inbound connections, a dedicated public IPv4 address is available as an add-on, and static IPs are available for businesses.',
+  },
+  {
+    q: 'Who do I call if I need help?',
+    a: <>Us. Our support team is based in Franklin. Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</>,
+  },
+];
 
 export default function FAQ() {
   return (
-    <main>
-      <section className="pad-g">
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <div className="eyebrow" style={{ marginBottom: 16 }}>Questions &amp; answers</div>
-          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3rem)', fontWeight: 900, letterSpacing: '-0.03em', margin: '0 0 64px' }}>
-            Frequently Asked Questions
-          </h1>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {faqs.map((item, i) => (
-              <div key={i} className="card" style={{ padding: '28px 32px', borderRadius: 12 }}>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: 10 }}>{item.q}</div>
-                <div style={{ color: 'var(--slate)', fontSize: '0.875rem', lineHeight: 1.72 }}>{item.a}</div>
-              </div>
-            ))}
-          </div>
+    <>
+      <PageHero eyebrow="Questions & answers" title="Frequently asked questions">
+        Can’t find what you’re looking for? <Link href="/contact">Get in touch</Link>, we’re happy to help.
+      </PageHero>
+
+      <section className="wrap section section--flush">
+        <div className="faq">
+          {faqs.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary>{f.q}</summary>
+              <div className="faq__a">{f.a}</div>
+            </details>
+          ))}
         </div>
       </section>
-    </main>
+
+      <CtaBand />
+    </>
   );
 }

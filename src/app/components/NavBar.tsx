@@ -1,71 +1,63 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+const links = [
+  { href: '/plans', label: 'Home Internet' },
+  { href: '/apartments', label: 'Apartments' },
+  { href: '/business', label: 'Business' },
+  { href: '/about', label: 'About' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/contact', label: 'Contact' },
+];
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <nav
-      style={{
-        borderBottom: '1px solid var(--navy-border)',
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        background: 'rgba(10,15,30,0.92)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-      }}
-    >
-      <div style={{
-        maxWidth: 1200, margin: '0 auto', padding: '0 24px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64,
-      }}>
-
-        {/* Logo */}
-        <Link href="/" onClick={close} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-          <img src="/velora-logo.png" alt="Velora Telecom" className="nav-logo-img" />
+    <nav className="nav">
+      <div className="wrap nav__bar">
+        <Link href="/" className="nav__logo" aria-label="Velora Telecommunications home">
+          <img src="/velora-logo.png" alt="Velora Telecom" />
         </Link>
 
-        {/* Desktop links */}
-        <div className="nav-links-desktop">
-          <Link href="/about" className="nav-link">About</Link>
-          <Link href="/faq" className="nav-link">FAQ</Link>
-          <Link href="/contact" className="nav-link">Contact</Link>
-          <Link href="/waitlist" className="btn-primary" style={{ padding: '8px 20px', fontSize: '0.8rem' }}>
-            Join Waitlist
+        <div className="nav__links">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className={`nav__link${pathname === l.href ? ' is-active' : ''}`}>
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/reserve" className="btn btn--primary btn--sm">
+            Reserve your spot
           </Link>
         </div>
 
-        {/* Mobile hamburger */}
         <button
-          className="nav-hamburger"
+          className="nav__toggle"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? (
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <path d="M5 5l12 12M17 5L5 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-            </svg>
-          ) : (
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-            </svg>
-          )}
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            {open ? <path d="M5 5l12 12M17 5L5 17" /> : <path d="M3 6h16M3 11h16M3 16h16" />}
+          </svg>
         </button>
       </div>
 
-      {/* Mobile menu panel */}
       {open && (
-        <div className="nav-mobile-menu">
-          <Link href="/about" className="nav-link" onClick={close}>About</Link>
-          <Link href="/faq" className="nav-link" onClick={close}>FAQ</Link>
-          <Link href="/contact" className="nav-link" onClick={close}>Contact</Link>
-          <Link href="/waitlist" className="btn-primary" onClick={close}>
-            Join Waitlist
+        <div className="nav__mobile">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="nav__link">
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/reserve" className="btn btn--primary btn--block">
+            Reserve your spot
           </Link>
         </div>
       )}

@@ -1,49 +1,93 @@
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import NavBar from './components/NavBar';
-// @ts-ignore
+import { site } from './lib/site';
 import './globals.css';
 
-export const metadata = {
-  title: 'Velora Telecom — Modern Broadband for Franklin, PA',
-  description: 'Community broadband initiative bringing fast, reliable internet to Franklin, Rocky Grove, the Heights and surrounding areas.',
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'Velora Telecommunications · Local fiber internet for Franklin, PA',
+    template: '%s · Velora Telecommunications',
+  },
+  description:
+    'Locally owned fiber internet for Franklin and Venango County. Up to 2.5 Gig symmetrical, honest prices that don’t jump, no deposits, and real local support.',
+  openGraph: {
+    siteName: site.name,
+    type: 'website',
+    images: ['/velora-v-logo.png'],
+  },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: '#070B17',
 };
+
+const footerCols = [
+  {
+    title: 'Internet',
+    links: [
+      ['/plans', 'Home internet'],
+      ['/plans#heroes', 'Hometown Heroes'],
+      ['/apartments', 'Apartments & property owners'],
+      ['/business', 'Business internet'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['/about', 'About Velora'],
+      ['/faq', 'FAQ'],
+      ['/contact', 'Contact'],
+      ['/reserve', 'Reserve your spot'],
+    ],
+  },
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body style={{ background: 'var(--navy)', color: 'var(--white)', margin: 0 }}>
-
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
         <NavBar />
+        <main id="main">{children}</main>
 
-        {children}
-
-        {/* Footer */}
-        <footer style={{ borderTop: '1px solid var(--navy-border)', padding: '48px 24px', marginTop: 0 }}>
-          <div className="footer-inner" style={{ maxWidth: 1200, margin: '0 auto' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 800, fontSize: '0.95rem', marginBottom: 6 }}>
-                <img src="/velora-icon.png" alt="" style={{ height: 18, width: 'auto' }} />
-                Velora Telecom
+        <footer className="footer">
+          <div className="wrap footer__grid">
+            <div className="footer__brand">
+              <img src="/velora-logo.png" alt="Velora Telecom" className="footer__logo" />
+              <p>
+                Locally owned fiber internet for Franklin, Pennsylvania and the people and businesses of Venango County.
+              </p>
+            </div>
+            {footerCols.map((c) => (
+              <div key={c.title}>
+                <div className="footer__title">{c.title}</div>
+                <ul>
+                  {c.links.map(([href, label]) => (
+                    <li key={href}>
+                      <Link href={href}>{label}</Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div style={{ color: 'var(--slate)', fontSize: '0.8rem' }}>Franklin, PA · Rocky Grove · The Heights · Surrounding Communities</div>
-            </div>
-            <div className="footer-links">
-              <Link href="/about" className="nav-link" style={{ fontSize: '0.8rem' }}>About</Link>
-              <Link href="/faq" className="nav-link" style={{ fontSize: '0.8rem' }}>FAQ</Link>
-              <Link href="/waitlist" className="nav-link" style={{ fontSize: '0.8rem' }}>Waitlist</Link>
-              <Link href="/contact" className="nav-link" style={{ fontSize: '0.8rem' }}>Contact</Link>
-            </div>
-            <div style={{ color: 'var(--slate)', fontSize: '0.75rem' }}>
-              © 2025 Velora Telecom · Research & Community Interest Phase
+            ))}
+            <div>
+              <div className="footer__title">Get in touch</div>
+              <ul>
+                <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+                <li><a href={site.phoneHref}>{site.phone}</a></li>
+                <li className="muted">{site.area}</li>
+              </ul>
             </div>
           </div>
+          <div className="wrap footer__legal">
+            <span>© {new Date().getFullYear()} Velora Telecommunications LLC</span>
+            <span>Made in Franklin, PA</span>
+          </div>
         </footer>
-
       </body>
     </html>
   );

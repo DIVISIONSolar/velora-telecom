@@ -1,140 +1,67 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHero from '../components/PageHero';
+import Icon, { IconName } from '../components/Icon';
+import CtaBand from '../components/CtaBand';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'Velora Telecommunications LLC is a locally owned internet provider based in Franklin, Pennsylvania.',
+};
+
+const values: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'tag', title: 'Honest prices', body: 'One clear monthly price. No teaser rate that doubles after a year, and no surprise fees.' },
+  { icon: 'shield', title: 'No surprises', body: 'No deposits, no credit checks, and straight answers when you ask a question.' },
+  { icon: 'pin', title: 'Real local support', body: 'Our team lives and works in Franklin. When you call, you reach a neighbor, not a script.' },
+  { icon: 'heart', title: 'Every household', body: 'Fast internet shouldn’t be a luxury. Our income-qualified plan starts at $20 a month.' },
+];
 
 export default function About() {
   return (
-    <main>
-      <section className="pad-f">
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <div className="eyebrow" style={{ marginBottom: 16 }}>About Velora</div>
+    <>
+      <PageHero eyebrow="About Velora" title={<>Franklin’s own <span className="grad">fiber company.</span></>}>
+        Velora Telecommunications LLC is a locally owned internet provider based in Franklin, Pennsylvania.
+      </PageHero>
 
-          <h1
-            style={{
-              fontSize: 'clamp(2.2rem, 4vw, 3.2rem)',
-              fontWeight: 900,
-              letterSpacing: '-0.03em',
-              margin: '0 0 32px',
-            }}
-          >
-            Built for Venango County. Driven by Community Demand.
-          </h1>
-
-          <p
-            style={{
-              color: 'var(--slate)',
-              lineHeight: 1.8,
-              fontSize: '1.05rem',
-              marginBottom: 28,
-            }}
-          >
-            Velora Telecom is a proposed broadband provider currently in the
-            research and planning phase. We're exploring the feasibility of
-            deploying modern broadband infrastructure throughout Franklin,
-            Rocky Grove, the Heights, and surrounding communities, with a
-            long-term vision of expanding high-speed connectivity across the
-            region.
+      <section className="wrap section section--flush">
+        <div className="prose">
+          <p>
+            We’re building a fiber network to bring fast, reliable and affordable internet to the people and
+            businesses of Venango County, starting with Franklin’s apartments, downtown and the Heights.
           </p>
-
-          <p
-            style={{
-              color: 'var(--slate)',
-              lineHeight: 1.8,
-              fontSize: '1.05rem',
-              marginBottom: 28,
-            }}
-          >
-            Many residents and businesses have expressed concerns regarding
-            internet reliability, outages, limited provider choice, upload
-            speeds, download performance during peak hours, and rising monthly
-            costs. Our goal is to determine whether a locally focused provider
-            can deliver another option built around reliability, transparency,
-            performance, and long-term investment in the communities we serve.
+          <p>
+            Too many people here have put up with slow uploads, outages, prices that creep up every year, and
+            support lines that don’t know where Franklin is. We think our community deserves better, and that the
+            best people to build it are the ones who live here.
           </p>
-
-          <p
-            style={{
-              color: 'var(--slate)',
-              lineHeight: 1.8,
-              fontSize: '1.05rem',
-              marginBottom: 56,
-            }}
-          >
-            We're not asking for funding. We're asking for interest.
-            <br />
-            <br />
-            Every waitlist signup helps demonstrate community demand and
-            provides valuable information for future engineering studies,
-            investor presentations, infrastructure planning, and deployment
-            decisions. If enough households and businesses show interest, we
-            can begin taking the next steps toward turning this concept into
-            reality.
-          </p>
-
-          <div
-            style={{
-              borderTop: '1px solid var(--navy-border)',
-              paddingTop: 48,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: 32,
-            }}
-          >
-            {[
-              {
-                title: 'Fixed Wireless First',
-                body:
-                  'Modern fixed wireless infrastructure can be deployed significantly faster and at a lower cost than traditional fiber construction. This approach helps bring service to communities sooner while long-term expansion plans are developed.',
-              },
-              {
-                title: 'Long-Term Fiber Vision',
-                body:
-                  "Fixed wireless is not the destination, it's the starting point. As the network grows, Velora intends to evaluate fiber expansion opportunities wherever technically and economically feasible.",
-              },
-              {
-                title: 'Symmetrical Speeds',
-                body:
-                  "Today's internet isn't just about downloading. Remote work, cloud storage, video conferencing, gaming, and content creation all depend on strong upload performance. Our vision centers around symmetrical service tiers whenever possible.",
-              },
-              {
-                title: 'Built Locally',
-                body:
-                  'Velora is being designed with local communities in mind. Local feedback, local knowledge, and direct community engagement will help shape how the network grows and where future service becomes available.',
-              },
-            ].map((item, i) => (
-              <div key={i} className="card" style={{ padding: '28px 24px' }}>
-                <div
-                  style={{
-                    fontWeight: 700,
-                    fontSize: '0.95rem',
-                    marginBottom: 10,
-                  }}
-                >
-                  {item.title}
-                </div>
-
-                <div
-                  style={{
-                    color: 'var(--slate)',
-                    fontSize: '0.875rem',
-                    lineHeight: 1.65,
-                  }}
-                >
-                  {item.body}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ marginTop: 56, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <Link href="/waitlist" className="btn-primary">
-              Join the waitlist
-            </Link>
-
-            <Link href="/faq" className="btn-ghost">
-              Read the FAQ
-            </Link>
-          </div>
+          <blockquote>
+            We believe internet should be simple: honest prices, no surprises, and real support from people who
+            live here.
+          </blockquote>
         </div>
       </section>
-    </main>
+
+      <section className="wrap section section--tight">
+        <div className="section__head">
+          <div className="eyebrow">What we stand for</div>
+          <h2>The promises behind every plan.</h2>
+        </div>
+        <div className="features features--4">
+          {values.map((v) => (
+            <div key={v.title} className="feature">
+              <div className="feature__icon"><Icon name={v.icon} /></div>
+              <h3>{v.title}</h3>
+              <p>{v.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="actions actions--center">
+          <Link href="/plans" className="btn btn--ghost">See plans &amp; pricing</Link>
+          <Link href="/faq" className="btn btn--ghost">Read the FAQ</Link>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
   );
 }
