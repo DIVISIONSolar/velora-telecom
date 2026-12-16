@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  ['Reserve your spot', 'Fill out a short form. It takes a couple of minutes.'],
+  ['Reserve your spot', 'Email or call us with your name and address. It takes a minute.'],
   ['Your area moves up', 'Every sign-up counts toward bringing fiber to your street or building.'],
   ['We let you know', 'When Velora is ready at your address, we’ll reach out to schedule your install.'],
 ];
@@ -37,19 +37,25 @@ export default function Reserve() {
           </ol>
 
           <div className="reserve__card">
-            <h2>Sign up in two minutes</h2>
+            <h2>Reserve by email or phone</h2>
             <ul className="includes includes--stack">
               <li><Icon name="check" size={16} /> No payment</li>
               <li><Icon name="check" size={16} /> No commitment or contract</li>
               <li><Icon name="check" size={16} /> Updates when service reaches you</li>
               <li><Icon name="check" size={16} /> Your info is never sold</li>
             </ul>
-            <a href={site.signupUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--lg btn--block">
-              Open the sign-up form <Icon name="arrow" size={18} />
+            <a
+              href={`mailto:${site.email}?subject=Reserve%20my%20spot&body=Name%3A%0AAddress%20or%20building%3A%0APlan%20I'm%20interested%20in%3A%0A`}
+              className="btn btn--primary btn--lg btn--block"
+            >
+              <Icon name="mail" size={18} /> Email to reserve
+            </a>
+            <a href={site.phoneHref} className="btn btn--ghost btn--lg btn--block reserve__call">
+              <Icon name="phone" size={18} /> Call {site.phone}
             </a>
             <p className="fine">
-              Opens a secure Google Form. We use your information only to plan where we build and to keep you
-              updated. It is never sold or shared.
+              Tell us your name, your address or building, and the plan you’re interested in. We use your
+              information only to plan where we build and to keep you updated. It is never sold or shared.
             </p>
           </div>
         </div>

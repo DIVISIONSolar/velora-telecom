@@ -469,6 +469,7 @@ a.contact__card:hover { border-color: rgba(25, 200, 255, 0.4); }
   background: linear-gradient(170deg, rgba(25, 200, 255, 0.1), var(--card) 50%);
 }
 .reserve__card h2 { font-size: 1.6rem; }
+.reserve__call { margin-top: 10px; }
 .fine { color: var(--muted); font-size: 0.8rem; line-height: 1.6; margin-top: 16px; text-align: center; }
 
 /* Footer */

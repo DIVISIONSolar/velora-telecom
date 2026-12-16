@@ -5,7 +5,6 @@ export const site = {
   email: 'joshua.severo@veloratelecom.com',
   phone: '(814) 673-1843',
   phoneHref: 'tel:+18146731843',
-  signupUrl: 'https://forms.gle/ozMiZs1hLx3bCDvKA',
   area: 'Franklin, PA · Venango County',
 };
 
