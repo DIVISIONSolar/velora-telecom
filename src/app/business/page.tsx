@@ -1,32 +1,46 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageHero from '../components/PageHero';
+import Plans from '../components/Plans';
 import Icon, { IconName } from '../components/Icon';
 import CtaBand from '../components/CtaBand';
-import { site } from '../lib/site';
+import { businessPlans, site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Business internet',
-  description: 'Fast, reliable fiber for Franklin and Venango County businesses, with static IPs and dedicated service options.',
+  description: 'Symmetrical business fiber in Franklin, PA from $80/month, with a static IP on every plan, IP blocks, SLA options and dedicated internet.',
 };
 
-const points: { icon: IconName; title: string; body: string }[] = [
-  { icon: 'updown', title: 'Symmetrical fiber', body: 'Upload as fast as download for cloud backups, video calls, point-of-sale and everything in between.' },
-  { icon: 'server', title: 'Static IPs', body: 'Run cameras, VPNs, servers and remote access with static IP options.' },
-  { icon: 'bolt', title: 'Dedicated service', body: 'Need guaranteed bandwidth? Ask about dedicated fiber built around your business.' },
-  { icon: 'pin', title: 'Support down the street', body: 'When something’s wrong, you call a Franklin-based team that knows your business by name.' },
+const extras: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'server', title: 'Static IP blocks', body: '/29 (5 usable) for $30/mo or /28 (13 usable) for $55/mo, on top of the static IP every plan includes.' },
+  { icon: 'pin', title: 'Priority support', body: 'Local technicians and real people on the phone, with business customers at the front of the line.' },
+  { icon: 'shield', title: 'SLA options', body: 'Uptime and repair commitments in writing, available on dedicated service.' },
+  { icon: 'users', title: 'Managed networking & WiFi', body: 'We design, install and look after your network and WiFi, priced to fit your space.' },
 ];
 
 export default function Business() {
   return (
     <>
       <PageHero eyebrow="Business internet" title={<>Fiber that keeps <span className="grad">Franklin working.</span></>}>
-        Fast, reliable fiber for local businesses, with options for static IPs and dedicated service. Honest pricing,
-        and real people to call when you need help.
+        Symmetrical fiber for local businesses. Every business plan includes 1 static IP, with dedicated internet,
+        IP blocks and SLA options when you need more.
       </PageHero>
 
       <section className="wrap section section--flush">
+        <Plans
+          plans={businessPlans}
+          includes={['1 static IP included', 'Unlimited data', 'DDoS protection', 'Native IPv6']}
+          later="10 Gig+ is coming later, by custom quote."
+        />
+      </section>
+
+      <section className="wrap section section--tight">
+        <div className="section__head">
+          <div className="eyebrow">Business extras</div>
+          <h2>Everything a growing business needs.</h2>
+        </div>
         <div className="features features--4">
-          {points.map((p) => (
+          {extras.map((p) => (
             <div key={p.title} className="feature">
               <div className="feature__icon"><Icon name={p.icon} /></div>
               <h3>{p.title}</h3>
@@ -34,6 +48,9 @@ export default function Business() {
             </div>
           ))}
         </div>
+        <p className="muted small-link">
+          <Link href="/network">DDoS protection, WAF and network reliability <Icon name="arrow" size={14} /></Link>
+        </p>
       </section>
 
       <section className="wrap section section--tight">

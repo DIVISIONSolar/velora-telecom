@@ -1,8 +1,16 @@
 import Link from 'next/link';
 import Icon from './Icon';
-import { plans, planIncludes } from '../lib/site';
+import { plans as homePlans, planIncludes, Plan } from '../lib/site';
 
-export default function Plans() {
+export default function Plans({
+  plans = homePlans,
+  includes = planIncludes,
+  later,
+}: {
+  plans?: Plan[];
+  includes?: string[];
+  later?: string;
+}) {
   return (
     <>
       <div className="plans">
@@ -14,28 +22,44 @@ export default function Plans() {
             </div>
             <div className="plan__speed">
               {p.speed}
-              <span>{p.unit}</span>
+              {p.unit && <span>{p.unit}</span>}
             </div>
             <div className="plan__sym">
-              <Icon name="updown" size={14} /> {p.speed} {p.unit} up &amp; down
+              <Icon name={p.custom ? 'shield' : 'updown'} size={14} />{' '}
+              {p.custom ? 'Dedicated fiber' : `${p.speed} ${p.unit} up & down`}
             </div>
             {/* speed meter, log-scaled so 100 Mbps still shows */}
             <div className="plan__meter" aria-hidden="true">
-              <i style={{ width: `${Math.round((Math.log10(p.mbps) / Math.log10(2500)) * 100)}%` }} />
+              <i style={{ width: p.mbps ? `${Math.round((Math.log10(p.mbps) / Math.log10(2500)) * 100)}%` : '100%' }} />
             </div>
             <p className="plan__note">{p.note}</p>
+            {p.extra && (
+              <div className="plan__extra">
+                <Icon name="check" size={14} /> {p.extra}
+              </div>
+            )}
             <div className="plan__price">
-              <strong>${p.price}</strong>
-              <span>/month</span>
+              {p.custom ? (
+                <strong className="plan__quote">Custom quote</strong>
+              ) : (
+                <>
+                  <strong>${p.price}</strong>
+                  <span>/month</span>
+                </>
+              )}
             </div>
-            <Link href="/reserve" className={p.featured ? 'btn btn--primary btn--block' : 'btn btn--ghost btn--block'}>
-              Reserve this plan
+            <Link
+              href={p.custom ? '/contact' : '/reserve'}
+              className={p.featured ? 'btn btn--primary btn--block' : 'btn btn--ghost btn--block'}
+            >
+              {p.custom ? 'Get a quote' : 'Reserve this plan'}
             </Link>
           </article>
         ))}
       </div>
+      {later && <p className="plans__later">{later}</p>}
       <ul className="includes">
-        {planIncludes.map((t) => (
+        {includes.map((t) => (
           <li key={t}>
             <Icon name="check" size={16} /> {t}
           </li>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const values: { icon: IconName; title: string; body: string }[] = [
   { icon: 'tag', title: 'Honest prices', body: 'One clear monthly price. No teaser rate that doubles after a year, and no surprise fees.' },
   { icon: 'shield', title: 'No surprises', body: 'No deposits, no credit checks, and straight answers when you ask a question.' },
-  { icon: 'pin', title: 'Real local support', body: 'Our team lives and works in Franklin. When you call, you reach a neighbor, not a script.' },
+  { icon: 'pin', title: 'Local technicians', body: 'Our technicians live and work in Franklin, and real people answer support, not bots.' },
   { icon: 'heart', title: 'Every household', body: 'Fast internet shouldn’t be a luxury. Our income-qualified plan starts at $20 a month.' },
 ];
 
@@ -35,8 +35,7 @@ export default function About() {
             best people to build it are the ones who live here.
           </p>
           <blockquote>
-            We believe internet should be simple: honest prices, no surprises, and real support from people who
-            live here.
+            We believe internet should be simple: honest prices, no surprises, and local technicians who live here.
           </blockquote>
         </div>
       </section>

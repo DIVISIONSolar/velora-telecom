@@ -20,51 +20,67 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Home plans are $20/month for 100 Mbps (income-qualified households), $35 for 300 Mbps, $50 for 1 Gig and $70 for 2.5 Gig.',
+    a: <>Home plans are $20/month for 100 Mbps Essentials (income-qualified), $35 for 300 Mbps, $50 for 1 Gig and $70 for 2.5 Gig. Business plans start at $80/month. See <Link href="/plans">home plans</Link> and <Link href="/business">business plans</Link>.</>,
   },
   {
     q: 'Will my price go up after the first year?',
-    a: 'No. We don’t do first-year promo pricing that jumps later, and we don’t do surprise hikes.',
+    a: 'No. Every plan has a price lock: your price doesn’t jump after a promo period, and there are no surprise hikes.',
   },
   {
     q: 'What does “symmetrical” mean?',
     a: 'Your upload speed is the same as your download speed. A 1 Gig plan is 1 Gig down and 1 Gig up. That matters for video calls, working from home, cloud backups, gaming and posting videos.',
   },
   {
+    q: 'Are there data caps?',
+    a: 'No. Every plan has unlimited data, with no caps and no overage fees.',
+  },
+  {
     q: 'Do I need a deposit or a credit check?',
     a: 'No. There are no deposits and no credit checks to get connected.',
   },
   {
-    q: 'Who qualifies for the $20 Essential plan?',
-    a: <>The Essential plan is for income-qualified households. Get in touch at <a href={site.phoneHref}>{site.phone}</a> and we’ll walk you through it.</>,
+    q: 'Will you offer faster than 2.5 Gig?',
+    a: '5 Gig and 10 Gig home plans are coming later. For businesses, 10 Gig+ is coming later by custom quote.',
+  },
+  {
+    q: 'Who qualifies for the $20 Essentials plan?',
+    a: <>The Essentials plan is for income-qualified households. Get in touch at <a href={site.phoneHref}>{site.phone}</a> and we’ll walk you through it.</>,
   },
   {
     q: 'What is the Hometown Heroes discount?',
-    a: 'Special pricing for police, firefighters (including volunteers), EMS, and hospital and healthcare workers. Let us know when you reserve your spot.',
-  },
-  {
-    q: 'Are there data caps?',
-    a: 'No. Every plan comes with unlimited data. Like any provider, we have a fair-use policy to prevent abuse or illegal activity that would hurt other customers.',
-  },
-  {
-    q: 'I own or manage an apartment building. How does that work?',
-    a: <>We bring fiber to apartment communities at no cost to the property owner, with bulk internet and resident plans. See <Link href="/apartments">Apartments &amp; property owners</Link> or give us a call.</>,
-  },
-  {
-    q: 'Do you offer business internet?',
-    a: <>Yes. Fast, reliable fiber for local businesses, with options for static IPs and dedicated service. See <Link href="/business">Business internet</Link>.</>,
-  },
-  {
-    q: 'Will IPv6 be supported?',
-    a: 'Yes. Velora supports IPv6 across the network.',
+    a: <>$10 off per month for police, firefighters (including volunteers), EMS and healthcare workers. It’s one per household, verified with a work ID, badge or pay stub, and can’t be combined with the Essentials plan. See the <Link href="/terms#heroes">discount rules</Link>.</>,
   },
   {
     q: 'Will I get a public IPv4 address?',
-    a: 'Home service may use Carrier-Grade NAT (CGNAT) to conserve IPv4 addresses. Most people never notice it when streaming, gaming, browsing or on video calls. If you self-host, run a VPN or need inbound connections, a dedicated public IPv4 address is available as an add-on, and static IPs are available for businesses.',
+    a: <>Home plans other than 2.5 Gig use shared IPv4 (CGNAT) along with full native IPv6. Most people never notice it. If you need a public IPv4 for hosting, gaming servers or remote access, add a static IP for $10/mo. The 2.5 Gig plan includes one, and every business plan includes 1 static IP.</>,
+  },
+  {
+    q: 'Is IPv6 supported?',
+    a: 'Yes. Every plan has full native IPv6.',
+  },
+  {
+    q: 'Do you provide WiFi?',
+    a: 'Yes. Managed WiFi is $10/mo for homes: we set it up and look after it for you. Businesses get custom pricing.',
+  },
+  {
+    q: 'Are you protected against DDoS attacks?',
+    a: <>Yes. Every plan includes in-house Layer 4 and Layer 7 filtering on our network, backed by upstream protection from our carrier. Read more about <Link href="/network">our network</Link>.</>,
+  },
+  {
+    q: 'What happens if the power goes out?',
+    a: 'We’re planning battery backup and generators so our network sites stay powered during outages. Your home equipment needs power too: a small UPS keeps your fiber box and router online during a power outage.',
+  },
+  {
+    q: 'I own or manage an apartment building. How does that work?',
+    a: <>We bring bulk fiber to every unit at no build cost to the property owner. Contact us for pricing, or see <Link href="/apartments">Apartments &amp; property owners</Link>.</>,
+  },
+  {
+    q: 'Do you offer business internet?',
+    a: <>Yes. Business plans are $80/mo for 500 Mbps, $120 for 1 Gig and $180 for 2.5 Gig, each with 1 static IP. Dedicated internet with guaranteed bandwidth and an SLA is by custom quote. See <Link href="/business">Business internet</Link>.</>,
   },
   {
     q: 'Who do I call if I need help?',
-    a: <>Us. Our support team is based in Franklin. Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</>,
+    a: <>Us. We’re locally owned and operated, with local technicians and real people on support, not bots. Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</>,
   },
 ];
 

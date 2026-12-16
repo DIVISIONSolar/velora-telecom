@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s · Velora Telecommunications',
   },
   description:
-    'Locally owned fiber internet for Franklin and Venango County. Up to 2.5 Gig symmetrical, honest prices that don’t jump, no deposits, and real local support.',
+    'Locally owned fiber internet for Franklin and Venango County. Up to 2.5 Gig symmetrical, unlimited data, price lock, no deposits, and local technicians.',
   openGraph: {
     siteName: site.name,
     type: 'website',
@@ -30,9 +30,11 @@ const footerCols = [
     title: 'Internet',
     links: [
       ['/plans', 'Home internet'],
+      ['/plans#addons', 'Add-ons'],
       ['/plans#heroes', 'Hometown Heroes'],
       ['/apartments', 'Apartments & property owners'],
       ['/business', 'Business internet'],
+      ['/network', 'Our network'],
     ],
   },
   {
@@ -41,6 +43,7 @@ const footerCols = [
       ['/about', 'About Velora'],
       ['/faq', 'FAQ'],
       ['/contact', 'Contact'],
+      ['/terms', 'Service terms'],
       ['/reserve', 'Reserve your spot'],
     ],
   },

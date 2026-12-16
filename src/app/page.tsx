@@ -7,8 +7,8 @@ const whys: { icon: IconName; title: string; body: string }[] = [
   { icon: 'bolt', title: 'Fiber, built for speed', body: 'Up to 2.5 Gig, with upload as fast as download. Real fiber, not cable or wireless.' },
   { icon: 'tag', title: 'Prices that don’t jump', body: 'No first-year promo tricks and no surprise hikes. The price you sign up at is the price you pay.' },
   { icon: 'shield', title: 'No deposits', body: 'No credit checks to get connected. Just pick a plan and we’ll get you online.' },
-  { icon: 'pin', title: 'Local support', body: 'A Franklin-based team, not a national call center. Talk to people who live here.' },
-  { icon: 'heart', title: 'Community first', body: 'Affordable plans for every household, including a $20 plan for income-qualified homes.' },
+  { icon: 'pin', title: 'Locally owned', body: 'Local technicians who live here, and real people on support, not bots or a national call center.' },
+  { icon: 'heart', title: 'Community first', body: 'A $20 plan for income-qualified homes, and $10 off for our Hometown Heroes.' },
 ];
 
 const strip = [
@@ -106,7 +106,7 @@ export default function Home() {
       <section className="wrap section belief">
         <p>
           We believe internet should be simple: <em>honest prices</em>, <em>no surprises</em>, and{' '}
-          <em>real support from people who live here.</em>
+          <em>local technicians who live here.</em>
         </p>
       </section>
 
@@ -133,9 +133,9 @@ export default function Home() {
           <div className="section__head section__head--center">
             <div className="eyebrow">Home internet · Coming soon</div>
             <h2>Simple plans. Same speed up and down.</h2>
-            <p>Every plan is symmetrical fiber. Pick the speed that fits, and the price stays put.</p>
+            <p>Every plan is symmetrical fiber with unlimited data. Pick the speed that fits, and the price stays put.</p>
           </div>
-          <Plans />
+          <Plans later="5 Gig and 10 Gig plans are coming later." />
         </div>
       </section>
 
@@ -145,9 +145,9 @@ export default function Home() {
           <div className="heroes__badge"><Icon name="star" size={30} /></div>
           <div>
             <div className="eyebrow">Hometown Heroes discount</div>
-            <h2>Thank you for looking out for Franklin.</h2>
+            <h2>$10 off for the people who look out for Franklin.</h2>
             <p>
-              Special pricing for police, firefighters (including volunteers), EMS, and hospital and healthcare workers.
+              For police, firefighters (including volunteers), EMS and healthcare workers. One per household.
             </p>
           </div>
           <Link href="/plans#heroes" className="btn btn--ghost">
@@ -164,15 +164,15 @@ export default function Home() {
             <div className="eyebrow">Apartments &amp; property owners</div>
             <h3>Fiber to your building at no cost to you.</h3>
             <p>
-              Bulk internet and resident plans that make your units more attractive to renters.
+              Bulk fiber for every unit at no build cost to the property owner. Contact us for pricing.
             </p>
             <span className="tile__more">For property owners <Icon name="arrow" size={16} /></span>
           </Link>
           <Link href="/business" className="tile">
             <div className="feature__icon"><Icon name="briefcase" /></div>
             <div className="eyebrow">Business internet</div>
-            <h3>Fast, reliable fiber for local businesses.</h3>
-            <p>Options for static IPs and dedicated service, backed by a team just down the street.</p>
+            <h3>Business fiber from $80/month.</h3>
+            <p>Every business plan includes 1 static IP. Dedicated internet with guaranteed bandwidth and an SLA by custom quote.</p>
             <span className="tile__more">For businesses <Icon name="arrow" size={16} /></span>
           </Link>
         </div>

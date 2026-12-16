@@ -2,45 +2,76 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
 import Plans from '../components/Plans';
+import Included from '../components/Included';
 import Icon from '../components/Icon';
 import CtaBand from '../components/CtaBand';
-import { site } from '../lib/site';
+import { addons, site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Home internet plans',
-  description: 'Symmetrical fiber from $20/month. 100 Mbps, 300 Mbps, 1 Gig and 2.5 Gig, with no deposits and no promo-price jumps.',
+  description: 'Symmetrical fiber from $20/month. 100 Mbps, 300 Mbps, 1 Gig and 2.5 Gig, with unlimited data, no deposits and no promo-price hikes.',
 };
 
 export default function PlansPage() {
   return (
     <>
       <PageHero eyebrow="Home internet · Coming soon" title={<>Fiber plans with <span className="grad">honest prices.</span></>}>
-        Every plan is symmetrical, with the same speed up and down. No first-year promo tricks, no surprise hikes,
-        and no deposits or credit checks.
+        All plans are fiber and symmetrical, with the same speed up and down. Unlimited data, no deposits, and no
+        promo-price hikes.
       </PageHero>
 
       <section className="wrap section section--flush">
-        <Plans />
+        <Plans later="5 Gig and 10 Gig plans are coming later." />
+      </section>
+
+      <section className="wrap section section--tight">
+        <div className="section__head">
+          <div className="eyebrow">Included with every plan</div>
+          <h2>No fine print. It’s all included.</h2>
+        </div>
+        <Included />
+        <p className="muted small-link">
+          <Link href="/network">How we keep the network fast and reliable <Icon name="arrow" size={14} /></Link>
+        </p>
+      </section>
+
+      <section className="wrap section section--tight" id="addons">
+        <div className="section__head">
+          <div className="eyebrow">Add-ons</div>
+          <h2>Extras when you need them.</h2>
+        </div>
+        <div className="addons">
+          {addons.map((a) => (
+            <div key={a.name} className="addon" id={a.name === 'Hometown Heroes' ? 'heroes' : undefined}>
+              <div className="addon__top">
+                <strong>{a.name}</strong>
+                <span className="addon__price">{a.price}</span>
+              </div>
+              <p>{a.body}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="wrap section section--tight">
         <div className="split">
           <div className="tile tile--static">
             <div className="feature__icon"><Icon name="heart" /></div>
-            <div className="eyebrow">Essential · $20/month</div>
+            <div className="eyebrow">Essentials · $20/month</div>
             <h3>Affordable internet for every household.</h3>
             <p>
-              Our 100 Mbps Essential plan is for income-qualified households, because a good connection matters
+              Our 100 Mbps Essentials plan is for income-qualified households, because a good connection matters
               for school, work and staying in touch. Reach out and we’ll walk you through whether you qualify.
             </p>
           </div>
-          <div className="tile tile--static" id="heroes">
+          <div className="tile tile--static">
             <div className="feature__icon"><Icon name="star" /></div>
-            <div className="eyebrow">Hometown Heroes discount</div>
-            <h3>Special pricing for the people who keep us safe.</h3>
+            <div className="eyebrow">Hometown Heroes · $10 off</div>
+            <h3>$10 off for the people who keep us safe.</h3>
             <p>
-              Police, firefighters (including volunteers), EMS, and hospital and healthcare workers get special
-              pricing on Velora fiber. Mention it when you reserve your spot.
+              Police, firefighters (including volunteers), EMS and healthcare workers get $10 off every month.
+              One per household, verified with a work ID, badge or pay stub.{' '}
+              <Link href="/terms#heroes">Discount rules</Link>
             </p>
           </div>
         </div>
@@ -50,7 +81,7 @@ export default function PlansPage() {
         <div className="note">
           <div>
             <strong>Questions about which plan fits?</strong>
-            <p className="muted">Call or email us. You’ll talk to someone right here in Franklin.</p>
+            <p className="muted">Call or email us. You’ll talk to a real person right here in Franklin.</p>
           </div>
           <div className="actions">
             <a href={site.phoneHref} className="btn btn--ghost"><Icon name="phone" size={16} /> {site.phone}</a>

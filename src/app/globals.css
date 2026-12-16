@@ -125,11 +125,11 @@ p { margin: 0; }
 .nav__mobile { display: flex; flex-direction: column; padding: 8px 24px 24px; border-top: 1px solid var(--line); }
 .nav__mobile .nav__link { padding: 14px 2px; font-size: 1rem; border-bottom: 1px solid var(--line); }
 .nav__mobile .btn { margin-top: 18px; }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .nav__links { display: none; }
   .nav__toggle { display: flex; }
 }
-@media (min-width: 961px) { .nav__mobile { display: none; } }
+@media (min-width: 1101px) { .nav__mobile { display: none; } }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: 110px 0 120px; }
@@ -521,6 +521,53 @@ a.contact__card:hover { border-color: rgba(25, 200, 255, 0.4); }
   .speedcard__num { font-size: 2.1rem; }
   .footer__grid { grid-template-columns: 1fr; }
 }
+/* Plans extras */
+.plan__extra { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.plan__extra svg { color: var(--cyan); flex: none; }
+.plan__quote { font-size: 1.7rem !important; }
+.plans__later { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 22px; }
+.plans__later + .includes { margin-top: 14px; }
+.small-link { margin-top: 24px; font-size: 0.92rem; }
+.small-link a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; }
+
+/* Included */
+.included { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.included__item { display: flex; gap: 14px; padding: 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.included__check { flex: none; width: 28px; height: 28px; border-radius: 99px; display: grid; place-items: center; background: rgba(25, 200, 255, 0.12); color: var(--cyan); }
+.included strong { font-family: var(--display); font-size: 1rem; }
+.included p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; line-height: 1.55; }
+
+/* Add-ons */
+.addons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.addon { padding: 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); scroll-margin-top: 100px; }
+.addon__top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.addon__top strong { font-family: var(--display); font-size: 1.05rem; }
+.addon__price { color: var(--cyan); font-family: var(--display); font-weight: 800; white-space: nowrap; }
+.addon p { color: var(--muted); font-size: 0.9rem; }
+
+/* Network */
+.features--3 { grid-template-columns: repeat(3, 1fr); }
+.feature__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.tip { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 18px 22px; border-radius: 14px; border: 1px dashed var(--line-2); color: var(--muted); font-size: 0.92rem; }
+.tip svg { color: var(--cyan); flex: none; margin-top: 2px; }
+.tip strong { color: var(--text); }
+
+/* Terms */
+.terms h2 { font-size: 1.4rem; margin: 40px 0 14px; scroll-margin-top: 100px; }
+.terms h2:first-child { margin-top: 0; }
+.terms ul { color: var(--muted); font-size: 1.05rem; line-height: 1.9; padding-left: 22px; margin: 0 0 22px; }
+.tile--static { scroll-margin-top: 100px; }
+
+@media (max-width: 1080px) {
+  .included, .addons { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .features--3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .included, .addons { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

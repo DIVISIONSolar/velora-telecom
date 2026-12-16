@@ -8,6 +8,7 @@ const links = [
   { href: '/plans', label: 'Home Internet' },
   { href: '/apartments', label: 'Apartments' },
   { href: '/business', label: 'Business' },
+  { href: '/network', label: 'Network' },
   { href: '/about', label: 'About' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },

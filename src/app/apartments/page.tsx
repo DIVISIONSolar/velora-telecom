@@ -7,12 +7,12 @@ import { site } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Apartments & property owners',
-  description: 'Velora brings fiber to apartment communities in Franklin, PA at no cost to the property owner, with bulk internet and resident plans.',
+  description: 'Bulk fiber for every unit at no build cost to the property owner. Velora brings fiber to apartment communities in Franklin, PA.',
 };
 
 const points: { icon: IconName; title: string; body: string }[] = [
-  { icon: 'tag', title: 'No cost to you', body: 'We bring fiber into your property at no cost to the owner. No construction bill, no equipment to buy.' },
-  { icon: 'building', title: 'Bulk internet', body: 'Include fast internet with every unit as a building-wide amenity residents can use from move-in day.' },
+  { icon: 'tag', title: 'No build cost', body: 'We bring fiber into your property at no build cost to the owner. No construction bill.' },
+  { icon: 'building', title: 'Bulk fiber for every unit', body: 'Fast internet in every unit as a building-wide amenity residents can use from move-in day. Contact us for pricing.' },
   { icon: 'users', title: 'Resident plans', body: 'Prefer residents choose their own? They sign up for a Velora plan directly, with no deposits or credit checks.' },
   { icon: 'star', title: 'Units that rent faster', body: 'Fiber with symmetrical speeds is one of the first things renters look for. Make your listings stand out.' },
 ];
@@ -20,16 +20,16 @@ const points: { icon: IconName; title: string; body: string }[] = [
 const steps = [
   ['Get in touch', 'Tell us about your property: where it is and how many units.'],
   ['We plan the build', 'Our team works out the route and the in-building wiring with you.'],
-  ['Fiber goes in', 'We handle construction and installation at no cost to you.'],
+  ['Fiber goes in', 'We handle the construction, at no build cost to you.'],
   ['Residents connect', 'Bulk service turns on, or residents pick their own plan.'],
 ];
 
 export default function Apartments() {
   return (
     <>
-      <PageHero eyebrow="Apartments & property owners" title={<>Fiber for your building, <span className="grad">on us.</span></>}>
-        We bring fiber to apartment communities at no cost to the property owner. Bulk internet and resident plans
-        that make your units more attractive to renters.
+      <PageHero eyebrow="Apartments & property owners" title={<>Fiber for your building, <span className="grad">no build cost.</span></>}>
+        Bulk fiber for every unit at no build cost to the property owner, with resident plans that make your units
+        more attractive to renters. Contact us for pricing.
       </PageHero>
 
       <section className="wrap section section--flush">
