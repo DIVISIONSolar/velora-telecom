@@ -60,7 +60,7 @@ export default function Business() {
           <div>
             <strong>Get a quote for your business</strong>
             <p className="muted">
-              Tell us where you are and what you need. We’ll put together options that fit, with no long sales pitch.
+              Email us where you are and what you need, and we’ll put together options that fit. Email gets the fastest reply.
             </p>
           </div>
           <div className="actions">

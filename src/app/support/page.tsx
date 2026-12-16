@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import LegalPage from '../components/LegalPage';
 import { site } from '../lib/site';
+import EmailFirst from '../components/EmailFirst';
 
 export const metadata: Metadata = {
   title: 'Customer Support',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function Support() {
   return (
     <LegalPage eyebrow="Customer Support" title="Customer Support">
+      <EmailFirst className="emailfirst--spaced" />
       <ul>
         <li><strong>Phone:</strong> <a href={site.phoneHref}>{site.phone}</a></li>
         <li><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></li>

@@ -84,7 +84,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'Who do I call if I need help?',
-    a: <>Us. We’re locally owned and operated, with local technicians and real people on support, not bots. Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</>,
+    a: <>Us. We’re locally owned and operated, with local technicians and real people on support, not bots. Velora is being planned by a small group of people, so phone calls may not be answered quickly. For the best and fastest response, email <a href={`mailto:${site.email}`}>{site.email}</a>. You can also call <a href={site.phoneHref}>{site.phone}</a>.</>,
   },
 ];
 

@@ -625,6 +625,13 @@ a.contact__card:hover { border-color: rgba(25, 200, 255, 0.4); }
 .bbl .sm { font-size: 12.5px; }
 .bbl .it { font-style: italic; margin-top: 4px; }
 
+/* Email-first note */
+.emailfirst { padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(25, 200, 255, 0.3); background: rgba(25, 200, 255, 0.07); color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.emailfirst strong { color: var(--text); }
+.emailfirst a { color: var(--cyan); overflow-wrap: anywhere; }
+.emailfirst--spaced { margin-bottom: 24px; }
+.emailfirst--compact { margin-top: 16px; padding: 12px 14px; font-size: 0.85rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

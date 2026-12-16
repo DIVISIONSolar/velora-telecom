@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PageHero from '../components/PageHero';
 import Icon from '../components/Icon';
 import { site } from '../lib/site';
+import EmailFirst from '../components/EmailFirst';
 
 export const metadata: Metadata = {
   title: 'Reserve your spot',
@@ -53,6 +54,7 @@ export default function Reserve() {
             <a href={site.phoneHref} className="btn btn--ghost btn--lg btn--block reserve__call">
               <Icon name="phone" size={18} /> Call {site.phone}
             </a>
+            <EmailFirst className="emailfirst--compact" />
             <p className="fine">
               Tell us your name, your address or building, and the plan you’re interested in. We use your
               information only to plan where we build and to keep you updated. It is never sold or shared.

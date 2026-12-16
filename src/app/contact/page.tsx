@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PageHero from '../components/PageHero';
 import Icon from '../components/Icon';
 import { site } from '../lib/site';
+import EmailFirst from '../components/EmailFirst';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -18,16 +19,17 @@ export default function Contact() {
       </PageHero>
 
       <section className="wrap section section--flush">
+        <EmailFirst className="emailfirst--spaced" />
         <div className="contact">
-          <a href={site.phoneHref} className="contact__card">
-            <div className="feature__icon"><Icon name="phone" /></div>
-            <span className="contact__label">Call</span>
-            <strong>{site.phone}</strong>
-          </a>
           <a href={`mailto:${site.email}`} className="contact__card">
             <div className="feature__icon"><Icon name="mail" /></div>
             <span className="contact__label">Email</span>
             <strong className="contact__email">{site.email}</strong>
+          </a>
+          <a href={site.phoneHref} className="contact__card">
+            <div className="feature__icon"><Icon name="phone" /></div>
+            <span className="contact__label">Call</span>
+            <strong>{site.phone}</strong>
           </a>
           <div className="contact__card">
             <div className="feature__icon"><Icon name="pin" /></div>
